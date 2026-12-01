@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style/main.css">
     <link rel="icon" type="image/png" href="./assets/images/pngegg.png">
 </head>
-<body onload="brython()">
+<body>
     <!-- Main Menu Overlay -->
     <div id="main-menu">
         <div class="menu-content">
@@ -63,15 +63,27 @@
                         </div>
 
                         <div class="control-group">
+                            <label>Freq</label>
+                            <input type="range" id="freq-slider" min="100" max="300" step="10" value="200">
+                            <span id="freq-val">200</span>
+                        </div>
+
+                        <div class="control-group">
                             <label>Gravity</label>
                             <input type="range" id="gravity-slider" min="0.05" max="0.3" step="0.01" value="0.125">
-                            <span id="gravity-val">0.12</span>
+                            <span id="gravity-val">0.125</span>
                         </div>
 
                         <div class="control-group">
                             <label>Jump</label>
                             <input type="range" id="jump-slider" min="2" max="6" step="0.2" value="3.8">
                             <span id="jump-val">3.8</span>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Hitbox</label>
+                            <input type="checkbox" id="hitbox-toggle">
+                            <span id="hitbox-val">OFF</span>
                         </div>
                     </div>
                 </div>
@@ -85,12 +97,12 @@
                     
                         <div id="ai-stats-display" style="background: rgba(0,255,0,0.1); padding: 15px; border-radius: 5px; margin-bottom: 15px; font-size: 10px; line-height: 1.8;">
                             <div>Gen: <span id="gen-val">1</span></div>
-                            <div>Alive: <span id="alive-val">0</span>/50</div>
+                            <div>Alive: <span><span id="alive-val">0</span>/<span id="pop-total-val">50</span></span></div>
                             <div>Best: <span id="best-val">0</span></div>
                         </div>
                         <!-- Start/Stop Controls -->
                         <div class="ai-controls">
-                            <button id="ai-start-btn" class="menu-btn small ai">START TRAINING</button>
+                            <button id="ai-start-btn" class="menu-btn small ai" disabled>LOADING AI...</button>
                             <button id="ai-stop-btn" class="menu-btn small" style="display:none; background-color: #ff4444;">STOP</button>
                         </div>
                         <div class="control-group">

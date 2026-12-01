@@ -110,6 +110,14 @@ h1 {
     box-shadow: 0 12px 0 #a35d00;
 }
 
+.menu-btn:disabled,
+.menu-btn:disabled:hover {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    filter: grayscale(0.6);
+}
+
 /* Decorative Footer */
 .menu-footer {
     position: absolute;
@@ -329,14 +337,23 @@ h1 {
     margin-bottom: 20px;
 }
 
-/* Gray out the sliders when training is active */
-input[type="range"]:disabled {
+/* Gray out the sliders and inputs when training is active */
+input[type="range"]:disabled,
+input[type="checkbox"]:disabled {
     opacity: 0.3;
     cursor: not-allowed;
     filter: grayscale(1);
 }
 
+.control-group input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    accent-color: #00ff00;
+    cursor: pointer;
+}
+
 /* Optional: change label color when locked */
-.control-group.locked label {
-    color: #444;
+.control-group.locked label,
+.control-group.locked span {
+    color: #555;
 }
