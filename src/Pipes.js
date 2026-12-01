@@ -100,7 +100,10 @@ export function updatePipes(ctx, canvasWidth, canvasHeight, bird) {
         // Draw the pipe (Now draws images instead of rectangles!)
         drawPipe(ctx, pipe, canvasHeight);
 
-        if (pipe.x + pipeWidth < bird.x - bird.width/2 && pipe.passed === false) {
+        const birdLeft = typeof bird.getHitbox === 'function'
+            ? bird.getHitbox().left
+            : bird.x - bird.width / 2;
+        if (pipe.x + pipeWidth < birdLeft && pipe.passed === false) {
             score++;
             pipe.passed = true;
             // playScoreSound();

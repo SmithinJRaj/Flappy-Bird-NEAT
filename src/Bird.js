@@ -23,6 +23,31 @@ export class Bird {
         this.dead = false;
     }
 
+    // Tight hitbox matching the visible opaque pixels of assets/images/flappy-bird.png (600x333)
+    getHitbox() {
+        const leftRatio = 0.1467;
+        const rightRatio = 0.8900;
+        const topRatio = 0.1321;
+        const bottomRatio = 0.9339;
+
+        const drawLeft = this.x - this.width / 2;
+        const drawTop = this.y - this.height / 2;
+
+        const left = drawLeft + this.width * leftRatio;
+        const right = drawLeft + this.width * rightRatio;
+        const top = drawTop + this.height * topRatio;
+        const bottom = drawTop + this.height * bottomRatio;
+
+        return {
+            left,
+            right,
+            top,
+            bottom,
+            width: right - left,
+            height: bottom - top
+        };
+    }
+
     draw(ctx) {
         ctx.save();
         ctx.translate(this.x, this.y);

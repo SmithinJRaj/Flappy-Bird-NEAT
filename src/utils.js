@@ -9,12 +9,17 @@ import { pipeWidth, pipeGap } from './Pipes.js';
  * @returns {boolean} True if collision occurred.
  */
 export function isColliding(bird, pipes, canvasHeight) {
+    const box = typeof bird.getHitbox === 'function'
+        ? bird.getHitbox()
+        : {
+            left: bird.x - bird.width / 2,
+            right: bird.x + bird.width / 2,
+            top: bird.y - bird.height / 2,
+            bottom: bird.y + bird.height / 2
+        };
+
     // 1. Check Floor/Ceiling Collision
-    // We assume the bird's bounding box is centered at bird.x, bird.y
-    const birdTop = bird.y - bird.height / 2;
-    const birdBottom = bird.y + bird.height / 2;
-    
-    if (birdTop < 0 || birdBottom > canvasHeight) {
+    if (box.top < 0 || box.bottom > canvasHeight) {
         return true;
     }
 
@@ -24,25 +29,17 @@ export function isColliding(bird, pipes, canvasHeight) {
         const bottomPipeStart = pipe.center + (pipeGap / 2);
 
         // A. Horizontal Check (Are the objects close enough horizontally?)
-        // Bird's right edge > Pipe's left edge AND Bird's left edge < Pipe's right edge
-        const birdLeft = bird.x - bird.width / 2;
-        const birdRight = bird.x + bird.width / 2;
-        
-        if (birdRight > pipe.x && birdLeft < pipe.x + pipeWidth) {
-            
-            // B. Vertical Check (Did the bird hit the solid part of the pipe?)
+        if (box.right > pipe.x && box.left < pipe.x + pipeWidth) {
 
-            // Collision with Top Pipe (Bird's top edge is above the gap)
-            if (birdTop < topPipeEnd) {
+            // B. Vertical Check (Did the bird hit the solid part of the pipe?)
+            if (box.top < topPipeEnd) {
                 return true;
             }
-
-            // Collision with Bottom Pipe (Bird's bottom edge is below the gap)
-            if (birdBottom > bottomPipeStart) {
+            if (box.bottom > bottomPipeStart) {
                 return true;
             }
         }
     }
-    
+
     return false;
 }

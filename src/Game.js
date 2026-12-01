@@ -512,14 +512,17 @@ function drawScore() {
 
 function drawBirdHitbox(ctx, bird) {
     if (!window.gameConfig.showHitboxes || !bird) return;
+    const box = typeof bird.getHitbox === 'function'
+        ? bird.getHitbox()
+        : {
+            left: bird.x - bird.width / 2,
+            top: bird.y - bird.height / 2,
+            width: bird.width,
+            height: bird.height
+        };
     ctx.strokeStyle = "red";
     ctx.lineWidth = 2;
-    ctx.strokeRect(
-        bird.x - bird.width / 2,
-        bird.y - bird.height / 2,
-        bird.width,
-        bird.height
-    );
+    ctx.strokeRect(box.left, box.top, box.width, box.height);
 }
 
 function drawPipeHitboxes(ctx, pipes) {
@@ -556,8 +559,11 @@ function gameloop() {
                 const pipes = getPipes();
                 const currentScore = getScore();
                 const refBird = birds[0];
+                const refLeft = refBird
+                    ? (typeof refBird.getHitbox === 'function' ? refBird.getHitbox().left : refBird.x - refBird.width / 2)
+                    : 0;
                 const nextPipe = refBird
-                    ? pipes.find(p => p.x + pipeWidth > refBird.x - refBird.width / 2)
+                    ? pipes.find(p => p.x + pipeWidth > refLeft)
                     : undefined;
 
                 birds.forEach((b, index) => {
@@ -588,7 +594,8 @@ function gameloop() {
                     if (isColliding(b, pipes, canvas.height)) {
                         b.dead = true;
                         if (window.aiBridge.isAiEnabled && typeof window.aiBridge.reportDead === 'function') {
-                            const hitBoundary = (b.y - b.height / 2 < 0) || (b.y + b.height / 2 > canvas.height);
+                            const box = b.getHitbox();
+                            const hitBoundary = (box.top < 0) || (box.bottom > canvas.height);
                             window.aiBridge.reportDead(
                                 index,
                                 currentScore,
